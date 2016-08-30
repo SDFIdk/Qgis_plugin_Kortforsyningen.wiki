@@ -8,24 +8,23 @@ projekt filen, og `name` definerer navnet på kategorien i knappen.
 
 ```json
 {
-  "categories": [
-    {
-      "url": "http://labs-develop.septima.dk/qgis-kf-knap/Baggrundskort.qgs",
-      "name": "Baggrundskort"
-    },
-    {
-      "url": "http://labs-develop.septima.dk/qgis-kf-knap/HistoriskeBaggrundskort.qgs",
-      "name": "Historiske kort"
-    },
-    {
-      "url": "http://labs-develop.septima.dk/qgis-kf-knap/DHM.qgs",
-      "name": "Højdemodel"
-    }
-  ]
-}
+	"version": 2,
+	"categories": [
+		{"url": "http://apps2.kortforsyningen.dk/qgis_knap_config/Kortforsyningen/Baggrundskort.qgs", "name": "Baggrundskort"},
+		{"url": "http://apps2.kortforsyningen.dk/qgis_knap_config/Kortforsyningen/Geografiske_graenser.qgs", "name": "Geografiske Grænser"},
+		{"url": "http://apps2.kortforsyningen.dk/qgis_knap_config/Kortforsyningen/Historiske_baggrundskort.qgs", "name": "Historiske Baggrundskort"},
+		{"url": "http://apps2.kortforsyningen.dk/qgis_knap_config/Kortforsyningen/Hoejdedata_DHM2007.qgs", "name": "Højdedata DHM2007"},
+		{"url": "http://apps2.kortforsyningen.dk/qgis_knap_config/Kortforsyningen/Hoejdedata_DHM.qgs", "name": "Højdedata DHM"},
+		{"url": "http://apps2.kortforsyningen.dk/qgis_knap_config/Kortforsyningen/Matrikelkort.qgs", "name": "Matrikelkort"},
+		{"url": "http://apps2.kortforsyningen.dk/qgis_knap_config/Kortforsyningen/Nyeste_Flyfotos.qgs", "name": "Nyeste Flyfoto"},
+		{"url": "http://apps2.kortforsyningen.dk/qgis_knap_config/Kortforsyningen/Forvaltning.qgs", "name": "Forvaltnings tjenester"},
+		{"url": "http://apps2.kortforsyningen.dk/qgis_knap_config/Kortforsyningen/Stednavne.qgs", "name": "Danske Stednavne"}
+		
+		
+	]
 ```
 
-Her eksemplificeret med *Baggrundskort*, hvor *Baggrundskort.qgs* indeholder 6 lag. Disse præsenteres i knappen med de i QGIS angivne navne.
+Her eksemplificeret med *Baggrundskort*, hvor *Baggrundskort.qgs* indeholder et antal lag. Disse præsenteres i knappen med de i QGIS angivne navne.
 
 Inden man offentliggører sin QGIS projekt fil, er det væsentligt at man udskifter password og brugernavn i filen. Åbnes QGIS projektet i en tekst editor, skal der i datasource elementerne udskiftes kodeord og brugernavn til udskiftnings variablene `{{kf_username}}` og `{{kf_password}}`
 
