@@ -37,7 +37,7 @@ For et QGIS projekt med brugernavn `Brugernavn` og kodeord `kodeord` vil strenge
 Efter erstatning, ser den ud som:
 
 ```sh
-<datasource>SmoothPixmapTransform=1&amp;contextualWMSLegend=0&amp;crs=EPSG:25832&amp;dpiMode=7&amp;featureCount=10&amp;format=image/jpeg&amp;layers=dtk_skaermkort_daempet&amp;styles=&amp;url=http://kortforsyningen.kms.dk/?servicename%3Dtopo_skaermkort%26client%3DQGIS%26version%3D1.1.1%26login%3D{{kf_username}}%26password%3D{{kf_password}}</datasource>
+<datasource>SmoothPixmapTransform=1&amp;contextualWMSLegend=0&amp;crs=EPSG:25832&amp;dpiMode=7&amp;featureCount=10&amp;format=image/jpeg&amp;layers=dtk_skaermkort_daempet&amp;styles=&amp;url=http://services.kortforsyningen.dk/?servicename%3Dtopo_skaermkort%26client%3DQGIS%26version%3D1.1.1%26login%3D{{kf_username}}%26password%3D{{kf_password}}</datasource>
 ```
 
 I QGIS hentes kategori filerne i det tilfælde de lokale versioner er ældre end 12 timer.
@@ -45,7 +45,7 @@ I QGIS hentes kategori filerne i det tilfælde de lokale versioner er ældre end
 Hvis json-filen 'themes.json' flyttes til en anden placering på serveren, så skal stien i CONFIG_FILE_URL (..\GitHub\qgis-kf-knappen\Kortforsyningen\kortforsyningen.py) rettes til den nye placering
 
 ## Ændring af html'en med beskrivelse af plugin 
-Beskrivelsen i 'About the plugin'-dialogboksen er defineret i HTML-koden der ligger i ..\GitHub\qgis-kf-knappen\Kortforsyningen\kf\about.html. Ønskes beskrivelsen ændret, så laves ændringerne i denne html-fil. Her kan linket til SDFE.dk og Septima.dk rettes. Der her tale om simpel HTML, det er derfor ikke muligt at bruge eksterne stylesheets mm. HTML filen downloades ligeledes kun hvis den lokale version er ældre end 12 timer.
+Beskrivelsen i 'About the plugin'-dialogboksen er defineret i HTML-koden der ligger i ..\GitHub\qgis-kf-knappen\Kortforsyningen\kf\about.html. Ønskes beskrivelsen ændret, så laves ændringerne i denne html-fil. Der her tale om simpel HTML. Det er ikke muligt at bruge eksterne stylesheets mm. HTML filen downloades hvis den lokale version er ældre end 12 timer.
 Hvis html-filen 'about.html' flyttes til en anden placering, så skal stien i ABOUT_FILE_URL (..\GitHub\qgis-kf-knappen\Kortforsyningen\kortforsyningen.py) rettes til den nye placering.
 
 ## Oversættelse fra engelsk til dansk
