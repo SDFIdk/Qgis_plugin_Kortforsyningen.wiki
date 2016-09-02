@@ -30,7 +30,7 @@ Inden man offentliggører sin QGIS projekt fil, er det væsentligt at man udskif
 
 For et QGIS projekt med brugernavn `Brugernavn` og kodeord `kodeord` vil strengen se således ud:
 
-```sh
+```jason
 <datasource>SmoothPixmapTransform=1&amp;contextualWMSLegend=0&amp;crs=EPSG:25832&amp;dpiMode=7&amp;featureCount=10&amp;format=image/jpeg&amp;layers=dtk_skaermkort_daempet&amp;styles=&amp;url=http://services.kortforsyningen.dk/?servicename%3Dtopo_skaermkort%26client%3DQGIS%26version%3D1.1.1%26login%3DBrugernavn%26password%3Dkodeord</datasource>
 ```
 
