@@ -30,14 +30,14 @@ Inden man offentliggører sin QGIS projekt fil, er det væsentligt at man udskif
 
 For et QGIS projekt med brugernavn `Brugernavn` og kodeord `kodeord` vil strengen se således ud:
 
-```jason
-<datasource>SmoothPixmapTransform=1&amp;contextualWMSLegend=0&amp;crs=EPSG:25832&amp;dpiMode=7&amp;featureCount=10&amp;format=image/jpeg&amp;layers=dtk_skaermkort_daempet&amp;styles=&amp;url=http://services.kortforsyningen.dk/?servicename%3Dtopo_skaermkort%26client%3DQGIS%26version%3D1.1.1%26login%3DBrugernavn%26password%3Dkodeord</datasource>
+```sh
+<datasource>SmoothPixmapTransform=1&contextualWMSLegend=0&crs=EPSG:25832&dpiMode=7&featureCount=10&format=image/jpeg&layers=dtk_skaermkort_daempet&styles=&url=http://services.kortforsyningen.dk/?servicename=topo_skaermkort&client=QGIS&version=1.1.1&login=Brugernavn&password=kodeord</datasource>
 ```
 
 Efter erstatning, ser den ud som:
 
 ```sh
-<datasource>SmoothPixmapTransform=1&amp;contextualWMSLegend=0&amp;crs=EPSG:25832&amp;dpiMode=7&amp;featureCount=10&amp;format=image/jpeg&amp;layers=dtk_skaermkort_daempet&amp;styles=&amp;url=http://services.kortforsyningen.dk/?servicename%3Dtopo_skaermkort%26client%3DQGIS%26version%3D1.1.1%26login%3D{{kf_username}}%26password%3D{{kf_password}}</datasource>
+<datasource>SmoothPixmapTransform=1&contextualWMSLegend=0&crs=EPSG:25832&dpiMode=7&featureCount=10&format=image/jpeg&layers=dtk_skaermkort_daempet&styles=&url=http://services.kortforsyningen.dk/?servicename=topo_skaermkort&client=QGIS&version=1.1.1&login={{kf_username}}&password={{kf_password}}</datasource>
 ```
 
 I QGIS hentes kategori filerne i det tilfælde de lokale versioner er ældre end 12 timer.
