@@ -1,34 +1,12 @@
 # Kortforsyningsplugin'et
 Information om drift og vedligehold af kortforsyningspluginet er beskrevet i denne wiki-page.
 
-## Ændring af kategorier og WMS-lag i plugin
-En kategori er en QGIS projektfil, som kan indeholde et vilkårligt antal lag.
-JSON strukturen er som set nedenfor. `url` er der hvor pluginet henter QGIS
-projekt filen, og `name` definerer navnet på kategorien i knappen.
+## Ændring af kategorier og lag i plugin
+Dette styres af qlr-fil, der ligger på Kortforsyningens server.
 
-```json
-{
-	"version": 2,
-	"categories": [
-		{"url": "http://apps2.kortforsyningen.dk/qgis_knap_config/Kortforsyningen/Baggrundskort.qgs", "name": "Baggrundskort"},
-		{"url": "http://apps2.kortforsyningen.dk/qgis_knap_config/Kortforsyningen/Geografiske_graenser.qgs", "name": "Geografiske Grænser"},
-		{"url": "http://apps2.kortforsyningen.dk/qgis_knap_config/Kortforsyningen/Historiske_baggrundskort.qgs", "name": "Historiske Baggrundskort"},
-		{"url": "http://apps2.kortforsyningen.dk/qgis_knap_config/Kortforsyningen/Hoejdedata_DHM2007.qgs", "name": "Højdedata DHM2007"},
-		{"url": "http://apps2.kortforsyningen.dk/qgis_knap_config/Kortforsyningen/Hoejdedata_DHM.qgs", "name": "Højdedata DHM"},
-		{"url": "http://apps2.kortforsyningen.dk/qgis_knap_config/Kortforsyningen/Matrikelkort.qgs", "name": "Matrikelkort"},
-		{"url": "http://apps2.kortforsyningen.dk/qgis_knap_config/Kortforsyningen/Nyeste_Flyfotos.qgs", "name": "Nyeste Flyfoto"},
-		{"url": "http://apps2.kortforsyningen.dk/qgis_knap_config/Kortforsyningen/Forvaltning.qgs", "name": "Forvaltnings tjenester"},
-		{"url": "http://apps2.kortforsyningen.dk/qgis_knap_config/Kortforsyningen/Stednavne.qgs", "name": "Danske Stednavne"}
-		
-		
-	]
-```
+Inden man offentliggør qlr-filen, er det væsentligt at man udskifter password og brugernavn. Åbnes qlr-filen i en teksteditor, skal der i datasource elementerne udskiftes kodeord og brugernavn til udskiftnings variablene `{{kf_username}}` og `{{kf_password}}`
 
-Her eksemplificeret med *Baggrundskort*, hvor *Baggrundskort.qgs* indeholder et antal lag. Disse præsenteres i knappen med de i QGIS angivne navne.
-
-Inden man offentliggører sin QGIS projekt fil, er det væsentligt at man udskifter password og brugernavn i filen. Åbnes QGIS projektet i en tekst editor, skal der i datasource elementerne udskiftes kodeord og brugernavn til udskiftnings variablene `{{kf_username}}` og `{{kf_password}}`
-
-For et QGIS projekt med brugernavn `Brugernavn` og kodeord `kodeord` vil strengen se således ud:
+For en qlr-fil med brugernavn `Brugernavn` og kodeord `kodeord` vil strengen se således ud:
 
 ```sh
 <datasource>SmoothPixmapTransform=1&contextualWMSLegend=0&crs=EPSG:25832&dpiMode=7&featureCount=10&format=image/jpeg&layers=dtk_skaermkort_daempet&styles=&url=http://services.kortforsyningen.dk/?servicename=topo_skaermkort&client=QGIS&version=1.1.1&login=Brugernavn&password=kodeord</datasource>
@@ -40,9 +18,8 @@ Efter erstatning, ser den ud som:
 <datasource>SmoothPixmapTransform=1&contextualWMSLegend=0&crs=EPSG:25832&dpiMode=7&featureCount=10&format=image/jpeg&layers=dtk_skaermkort_daempet&styles=&url=http://services.kortforsyningen.dk/?servicename=topo_skaermkort&client=QGIS&version=1.1.1&login={{kf_username}}&password={{kf_password}}</datasource>
 ```
 
-I QGIS hentes kategori filerne i det tilfælde de lokale versioner er ældre end 12 timer.
+I QGIS hentes qlr-filen i det tilfælde den lokale version er ældre end 12 timer.
 
-Hvis json-filen 'themes.json' flyttes til en anden placering på serveren, så skal stien i CONFIG_FILE_URL (..\GitHub\qgis-kf-knappen\Kortforsyningen\kortforsyningen.py) rettes til den nye placering
 
 ## Ændring af html'en med beskrivelse af plugin 
 Beskrivelsen i 'About the plugin'-dialogboksen er defineret i HTML-koden der ligger i ..\GitHub\qgis-kf-knappen\Kortforsyningen\kf\about.html. Ønskes beskrivelsen ændret, så laves ændringerne i denne html-fil. Der her tale om simpel HTML. Det er ikke muligt at bruge eksterne stylesheets mm. HTML filen downloades hvis den lokale version er ældre end 12 timer.
